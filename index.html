@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Prashika 🎉</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+  background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+  background-size:400% 400%;
+  animation:gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* floating balloons */
+.balloon{
+  position:fixed;
+  bottom:-100px;
+  font-size:30px;
+  animation:floatUp 10s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);}
+  to{transform:translateY(-120vh);}
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center px-4">
+
+<!-- Balloons -->
+<div class="balloon left-[10%]">🎈</div>
+<div class="balloon left-[30%] animation-delay-2000">🎈</div>
+<div class="balloon left-[50%]">🎈</div>
+<div class="balloon left-[70%]">🎈</div>
+<div class="balloon left-[90%]">🎈</div>
+
+<div class="bg-white/90 backdrop-blur shadow-2xl rounded-2xl p-6 sm:p-8 max-w-md w-full text-center">
+
+<h1 class="text-3xl sm:text-4xl font-extrabold text-pink-500 mb-4">
+🎂 Happy Birthday Prashika! 🎂
+</h1>
+
+<p class="text-base sm:text-lg text-gray-700 mb-6">
+Today is all about celebrating someone truly special.  
+Wishing you a beautiful birthday filled with love, laughter, and unforgettable moments.  
+Hope this year brings you happiness, success, and everything you dream of, <b>Prashika</b> 💖
+</p>
+
+<div class="text-5xl sm:text-6xl mb-6">🎉🎈🎁</div>
+
+<p class="text-gray-600 italic text-sm sm:text-base">
+"Count your life by smiles, not tears. Count your age by friends, not years."
+</p>
+
+<button onclick="celebrate()" class="mt-6 px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl shadow hover:scale-105 transition w-full sm:w-auto">
+Click for a Surprise 🎊
+</button>
+
+<p id="surprise" class="mt-4 text-lg sm:text-xl font-semibold text-purple-600 hidden">
+Prashika, you make the world brighter just by being in it.  
+Have the most amazing birthday ever! 💖🎂
+</p>
+
+<audio id="music">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7a0c2b9c89.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+function celebrate(){
+
+document.getElementById("surprise").classList.remove("hidden");
+
+document.getElementById("music").play();
+
+confetti({
+particleCount:150,
+spread:70,
+origin:{y:0.6}
+});
+
+setTimeout(()=>{
+confetti({particleCount:100,spread:120,origin:{x:0.1}});
+confetti({particleCount:100,spread:120,origin:{x:0.9}});
+},300);
+
+}
+</script>
+
+</body>
+</html>
